@@ -36,6 +36,7 @@ Gather facts across all four surfaces before changing anything:
 2. **Code documentation** — check `CLAUDE.md`, `AGENTS.md`, `README.md`, and `docs/**` for anything invalidated by session changes or newly discovered gotchas/conventions.
 3. **Knowledge bundle** — detect `okf-base.yaml` or `knowledge/index.md` (if absent, mark `N/A` — never scaffold one unasked). Check if architectural findings, module/schema changes, or new troubleshooting playbooks from this session belong in the bundle.
 4. **Follow-ups & loose ends** — list unfinished TODOs, unrelated bugs/flaky tests noticed during the session, or scratch files/scripts (`*.tmp`, debug scripts) that need a decision.
+5. **Second brain daily note** — check if `~/secondbrain/dailynotes/YYYY-MM-DD.md` (today's local date) exists and has a `# Logs` section (if `~/secondbrain` is absent, mark `N/A`).
 
 ### Phase 2: Draft Local Doc & Knowledge Updates
 
@@ -49,6 +50,16 @@ Never skip or silently punt doc/knowledge updates just because the session was a
 - **Where edits go (keyed to git lifecycle):**
   - **Active unmerged branch:** Apply or stage edits locally; **ask before pushing** if a PR has running CI or approvals.
   - **Already merged or on `main`:** Never commit directly to protected `main` unasked. Draft concrete edits for a small follow-up branch (`docs/session-wrap-up-<topic>`) or present the exact proposed diff for approval.
+- **Second brain log entry (when `~/secondbrain` exists):** Draft a short personal log entry for `~/secondbrain/dailynotes/YYYY-MM-DD.md` under `# Logs` (do **not** write it until confirmed at the gate):
+  - **Placement:** Prepend newest-first directly under `# Logs` (separated by a blank line from the entry below).
+  - **Format:** Local 24-hour time in brackets, a short title bullet, and 1–3 tab-indented sub-bullets:
+    ```markdown
+    [HH:MM]
+    - Short plain title
+    	- One short sentence in simple, everyday words.
+    	- Optional second short sentence (no jargon or file paths).
+    ```
+  - **Tone:** As short and simple as possible — write for a non-technical personal journal, not an engineering changelog. Use `[[Project Name]]` wikilinks naturally when referencing a project.
 - If a surface genuinely needs no changes, record it explicitly as `Up to date` (not skipped).
 
 ### Phase 3: Confirmation Gate (Mandatory)
@@ -60,6 +71,7 @@ Never skip or silently punt doc/knowledge updates just because the session was a
 | **Code docs** | Files updated locally / follow-up branch / `Up to date` |
 | **Knowledge bundle** | Concepts/playbooks + `index.md` + `log.md` updated / `Up to date` / `N/A` |
 | **Follow-ups & scratch** | Open TODOs / noticed bugs (offer to file issue or leave as note) + each untracked/scratch file (discard / move / keep) |
+| **Second brain** | Exact drafted `[HH:MM]` entry to prepend under `# Logs` in `~/secondbrain/dailynotes/YYYY-MM-DD.md` (or `N/A`) |
 | **Git cleanup** | Target `main` sync, worktree removal, local/remote branch deletion (only if merged or explicitly abandoned) |
 
 Ask the user to approve (or adjust) the actions in a single prompt.
@@ -70,7 +82,8 @@ Only after explicit user approval:
 
 1. **Doc/knowledge follow-up** (if approved): Commit/push on the active branch or create the small `docs/...` follow-up branch & PR.
 2. **Follow-up issues** (if approved): File tracking issues only for items the user explicitly opted to track.
-3. **Git & worktree cleanup (keyed to lifecycle state):**
+3. **Second brain log** (if approved): Prepend the approved `[HH:MM]` entry directly under `# Logs` in `~/secondbrain/dailynotes/YYYY-MM-DD.md` (if today's note doesn't exist yet, only create it if approved).
+4. **Git & worktree cleanup (keyed to lifecycle state):**
 
 | Lifecycle State | Safe Cleanup Action |
 |-----------------|---------------------|
@@ -88,10 +101,11 @@ Only after explicit user approval:
 | "User ran `/mds` so I shouldn't check for a ticket" | Users often say "wrap up session" while on a ticket branch. Always run Step 0 and route to `marc-done-ticket` when a ticket exists. |
 | "It's squash-merged so `git branch -D` is fine" | Without verifying `HEAD == headRefOid`, `-D` can destroy unpushed local commits. |
 | "I'll append to `knowledge/log.md`" | OKF `log.md` is newest-first — prepend, never append. |
+| "I'll write a detailed technical changelog in `~/secondbrain`" | Second brain is a personal daily journal, not a technical log — keep it ultra-short, plain, and non-technical. |
 
 ## Red Flags — STOP
 
 - Continuing with `marc-done-session` after spotting a ticket ID in the branch name, commits, PR, or conversation (must route to `marc-done-ticket`)
-- Calling `gh issue create`, `git push`, `git worktree remove --force`, or `git branch -D` before showing the Confirmation Gate
+- Calling `gh issue create`, `git push`, `git worktree remove --force`, `git branch -D`, or writing to `~/secondbrain` before showing the Confirmation Gate
 - Skipping `CLAUDE.md`, `docs/`, or `knowledge/` without auditing them against session learnings
 - Committing directly to `main` unasked
