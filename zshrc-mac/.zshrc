@@ -143,11 +143,12 @@ alias lg="lazygit"
 alias ob="z secondbrain; vim ."
 alias ta="tmux attach"
 alias k="kubectl"
+alias t="tmux"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 # export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
-export PATH="/opt/homebrew/opt/postgresql@17/bin:/Users/marcbentoy/flutter/bin:$PATH"
+export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -180,3 +181,7 @@ fi
 if [ ! -f "$PROPERTIES_FILE" ] || [ "$(cat "$PROPERTIES_FILE" 2>/dev/null)" != "$DESIRED_CONTENT" ]; then
   echo "$DESIRED_CONTENT" > "$PROPERTIES_FILE"
 fi
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"
