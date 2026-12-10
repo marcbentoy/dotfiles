@@ -108,6 +108,18 @@ You can use: `<leader> ch` for viewing the cheatsheet for most used commands in 
 
 ---
 
+## Agent Skills
+
+Personal agent skills live under `agents/.agents/skills/` and are symlinked to Claude Code, Copilot CLI, Cursor, and Antigravity via Stow:
+
+```shell
+stow --no-folding -vt ~ agents
+```
+
+Always pass `--no-folding` so tool runtime directories (`~/.claude`, `~/.copilot`, `~/.cursor`, `~/.gemini`) stay outside this repo.
+
+---
+
 ## Updating dotfiles
 
 > [!IMPORTANT] When Updating dotfiles
